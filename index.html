@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Darlyn 💖</title>
+
+<style>
+body{
+    margin:0;
+    background:radial-gradient(circle at top,#1a0033,#000);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    font-family:'Segoe UI', sans-serif;
+    color:white;
+    text-align:center;
+}
+
+/* ESTRELLAS */
+.star{
+    position:fixed;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite alternate, moveStars 20s linear infinite;
+    z-index:0;
+}
+
+@keyframes twinkle{
+    from{opacity:0.2;}
+    to{opacity:1;}
+}
+
+@keyframes moveStars{
+    from{transform:translateY(0);}
+    to{transform:translateY(50px);}
+}
+
+/* ESTRELLA FUGAZ */
+.shooting-star{
+    position:fixed;
+    width:2px;
+    height:80px;
+    background:linear-gradient(white,transparent);
+    transform:rotate(45deg);
+    animation:shoot 1s linear forwards;
+    z-index:1;
+}
+
+@keyframes shoot{
+    from{transform:translate(0,0) rotate(45deg); opacity:1;}
+    to{transform:translate(300px,300px) rotate(45deg); opacity:0;}
+}
+
+/* SOBRE */
+.envelope{
+    position:relative;
+    width:300px;
+    height:200px;
+    background:#fff;
+    border-radius:10px;
+    cursor:pointer;
+    box-shadow:0 10px 25px rgba(0,0,0,0.5);
+    z-index:5;
+}
+
+.flap{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#ff4e73;
+    clip-path:polygon(0 0,100% 0,50% 60%);
+    transform-origin:top;
+    transition:1s;
+}
+
+.envelope.open .flap{
+    transform:rotateX(180deg);
+}
+
+.letter{
+    position:absolute;
+    top:20px;
+    left:20px;
+    width:260px;
+    height:160px;
+    background:white;
+    color:black;
+    padding:15px;
+    border-radius:10px;
+    transform:translateY(100%);
+    opacity:0;
+    transition:1s;
+}
+
+.envelope.open .letter{
+    transform:translateY(0);
+    opacity:1;
+}
+
+/* CORAZONES */
+.heart{
+    position:absolute;
+    color:red;
+    animation:float 4s linear forwards;
+    z-index:3;
+}
+
+@keyframes float{
+    0%{transform:translateY(0); opacity:1;}
+    100%{transform:translateY(-600px); opacity:0;}
+}
+
+/* RAMO */
+.bouquet{
+    position:absolute;
+    bottom:-300px;
+    font-size:120px;
+    opacity:0;
+    transition:1.5s;
+    z-index:4;
+}
+
+.showBouquet{
+    bottom:50px;
+    opacity:1;
+}
+
+/* MENSAJE */
+.message{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    width:90%;
+    max-width:380px;
+    background:white;
+    color:black;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.5);
+    display:none;
+    text-align:center;
+    z-index:10;
+}
+
+/* Cursor */
+.cursor{
+    display:inline-block;
+    width:2px;
+    background:black;
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    0%,50%,100%{opacity:1;}
+    25%,75%{opacity:0;}
+}
+
+/* PETALOS */
+.petal{
+    position:fixed;
+    top:-50px;
+    font-size:20px;
+    animation:fall linear forwards;
+    z-index:2;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+.tapText{
+    position:absolute;
+    bottom:10px;
+    font-size:14px;
+    opacity:0.8;
+    z-index:6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope" onclick="openEnvelope()">
+    <div class="flap"></div>
+    <div class="letter">
+        <h3>Para Ti 💌</h3>
+    </div>
+</div>
+
+<div class="bouquet" id="bouquet">💐</div>
+
+<div class="message" id="message">
+    <h3>💖 para mi enfermera Darlyn💖</h3>
+    <p id="typeText"></p>
+</div>
+
+<div class="tapText">Toca la pantalla después del ramo 🌹</div>
+
+<script>
+let opened = false;
+let textStarted = false;
+
+const fullText = `Feliz San Valentín, Darlyn hermosa 🌹💞
+futura enfermera valiente y maravillosa 👩🏻‍⚕️✨
+que cada examen aprobado sea un paso más 🎓
+hacia la mujer increíble que sé que serás 💫
+
+Que nunca te falten fuerzas ni esperanza 💪🏻🌸
+ni alguien que crea en ti con confianza 🤍
+y aquí estaré, apoyándote siempre así 🤗💖
+soñando contigo… pensando en ti 💭💕
+
+Porque mientras tú aprendes a salvar vidas 💉✨
+sin darte cuenta, ya salvas la mía 💓🌹`;
+
+/* ESTRELLAS */
+for(let i=0;i<80;i++){
+    let star=document.createElement("div");
+    star.className="star";
+    let size=Math.random()*3+1;
+    star.style.width=size+"px";
+    star.style.height=size+"px";
+    star.style.top=Math.random()*100+"vh";
+    star.style.left=Math.random()*100+"vw";
+    document.body.appendChild(star);
+}
+
+/* ESTRELLAS FUGACES */
+setInterval(()=>{
+    let shooting=document.createElement("div");
+    shooting.className="shooting-star";
+    shooting.style.top=Math.random()*50+"vh";
+    shooting.style.left=Math.random()*50+"vw";
+    document.body.appendChild(shooting);
+    setTimeout(()=>{shooting.remove();},1000);
+},6000);
+
+function openEnvelope(){
+    if(opened) return;
+    opened = true;
+
+    document.querySelector('.envelope').classList.add('open');
+
+    for(let i=0;i<30;i++){
+        let heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="❤";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.top="80vh";
+        heart.style.fontSize=(Math.random()*20+15)+"px";
+        document.body.appendChild(heart);
+        setTimeout(()=>{heart.remove();},4000);
+    }
+
+    setTimeout(()=>{
+        document.getElementById("bouquet").classList.add("showBouquet");
+    },1500);
+
+    startPetals();
+}
+
+function startPetals(){
+    setInterval(()=>{
+        let petal=document.createElement("div");
+        petal.className="petal";
+        petal.innerHTML="🏵️";
+        petal.style.left=Math.random()*100+"vw";
+        petal.style.fontSize=(Math.random()*15+15)+"px";
+        petal.style.animationDuration=(Math.random()*5+5)+"s";
+        document.body.appendChild(petal);
+        setTimeout(()=>{petal.remove();},10000);
+    },500);
+}
+
+document.body.addEventListener("click", function(){
+    if(opened && !textStarted){
+        textStarted = true;
+        document.getElementById("message").style.display="block";
+        typeWriter();
+    }
+});
+
+function typeWriter(){
+    const element = document.getElementById("typeText");
+    let i = 0;
+    element.innerHTML = '<span class="cursor"></span>';
+
+    function typing(){
+        if(i < fullText.length){
+            element.innerHTML = fullText.substring(0,i+1).replace(/\n/g,"<br>") + '<span class="cursor"></span>';
+            i++;
+            setTimeout(typing,40);
+        }
+    }
+    typing();
+}
+</script>
+
+</body>
+</html>
